@@ -1,6 +1,6 @@
 package war;
 
-public class PlayingCard {
+class PlayingCard {
     private final int cardval;
     private final String name;
 

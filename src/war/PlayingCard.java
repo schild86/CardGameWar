@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class CardQueue{
+class CardQueue{
     private List<PlayingCard> cq = new ArrayList<>();
 
     public CardQueue(){}
