@@ -1,22 +1,39 @@
 package war;
 
-class PlayingCard {
-    private final int cardval;
-    private final String name;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-    private String cardName (int val){
-        if (1<val & val <11){ return Integer.toString(val);}
-        else if (val==11) {return "Jack";}
-        else if (val==12) {return "Queen";}
-        else if (val==13) {return "King";}
-        else {return "Ace";}
+class CardQueue{
+    private List<PlayingCard> cq = new ArrayList<>();
+
+    public CardQueue(){}
+
+    public boolean enqueue(PlayingCard card){
+        return cq.add(card);
     }
 
-    public PlayingCard(int val){
-        cardval = val;
-        name = cardName(cardval);
+    public boolean enqueue(PlayingCard card1, PlayingCard card2){
+        return cq.add(card1) && cq.add(card2);
     }
 
-    public int getCardVal(){return cardval;}
-    public String getCardName(){return name;}
+    public PlayingCard dequeue(){
+        return cq.removeFirst();
+    }
+
+    public boolean isNotEmpty(){
+        return !cq.isEmpty();
+    }
+    public void shuffle(){
+        Collections.shuffle(cq);
+    }
+
+    public void print(){
+        while (this.isNotEmpty()){
+            System.out.println(this.dequeue().getCardName());
+        }
+    }
+    public int length(){
+        return cq.size();
+    }
 }
